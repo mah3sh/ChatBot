@@ -1,0 +1,27 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+*.suo
+.DS_Store
+
+# Secrets — NEVER commit these
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
+.env
+.env.*
+!.env.production
+secrets.json
+
+# Node
+node_modules/
+dist/
+frontend/.env.local
+
+# Migrations (keep in source control)
+# !src/ChatBot.Infrastructure/Data/Migrations/
+
+# Docker
+.dockerignore

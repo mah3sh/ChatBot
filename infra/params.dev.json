@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "env": { "value": "dev" },
+    "appName": { "value": "ragchatbot" },
+    "location": { "value": "eastus" },
+    "sqlAdminUser": { "value": "chatbotadmin" },
+    "sqlAdminPassword": { "reference": { "keyVault": { "id": "" }, "secretName": "" } },
+    "deployerObjectId": { "value": "38c2361b-bd98-43b7-bf22-61c995bab553" },
+    "searchServiceName": { "value": "srch-ragchatbot-dev1" },
+    "aoaiChatDeployment": { "value": "gpt-4o" },
+    "aoaiEmbeddingDeployment": { "value": "text-embedding-ada-002" },
+    "sqlLocation": { "value": "westus2" },
+    "sqlServerName": { "value": "sql-ragchatbot-dev1" }
+  }
+}

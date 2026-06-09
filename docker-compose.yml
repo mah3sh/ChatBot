@@ -1,0 +1,57 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "YourStrong!Passw0rd"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1434:1433"
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "YourStrong!Passw0rd" -Q "SELECT 1" -No
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    volumes:
+      - sqldata:/var/opt/mssql
+
+  api:
+    build:
+      context: .
+      dockerfile: src/ChatBot.API/Dockerfile
+    ports:
+      - "5001:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+      ConnectionStrings__DefaultConnection: "Server=db,1433;Database=ChatBotDb;User Id=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True"
+      Jwt__Key: "${JWT_KEY:?JWT_KEY env var required}"
+      Jwt__Issuer: "chatbot-api"
+      Jwt__Audience: "chatbot-client"
+      AzureOpenAI__Endpoint: "${AZURE_OPENAI_ENDPOINT:?required}"
+      AzureOpenAI__ApiKey: "${AZURE_OPENAI_API_KEY:?required}"
+      AzureOpenAI__ChatDeployment: "gpt-4o"
+      AzureOpenAI__EmbeddingDeployment: "text-embedding-ada-002"
+      AzureStorage__ConnectionString: "${AZURE_STORAGE_CONNECTION_STRING:?required}"
+      AzureStorage__ContainerName: "documents"
+      AzureSearch__Endpoint: "${AZURE_SEARCH_ENDPOINT:?required}"
+      AzureSearch__ApiKey: "${AZURE_SEARCH_API_KEY:?required}"
+      AzureSearch__IndexName: "rag-documents"
+      Cors__AllowedOrigins__0: "http://localhost:5174"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: "http://localhost:5001"
+    ports:
+      - "5174:80"
+    depends_on:
+      - api
+
+volumes:
+  sqldata:

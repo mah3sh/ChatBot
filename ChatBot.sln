@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{608171E2-3C26-4A2C-85B0-CA3362B56FFE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChatBot.Domain", "src\ChatBot.Domain\ChatBot.Domain.csproj", "{E12F26FB-3A4D-43F9-93FE-325F75B77E20}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChatBot.Application", "src\ChatBot.Application\ChatBot.Application.csproj", "{84CB59F2-9878-4BF2-B705-FE9448567847}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChatBot.Infrastructure", "src\ChatBot.Infrastructure\ChatBot.Infrastructure.csproj", "{7953C23E-C6A5-493B-B2F6-D976AC771891}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChatBot.API", "src\ChatBot.API\ChatBot.API.csproj", "{CC6A14AF-6E9B-4DE0-A0BC-9DBC2E5F5817}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{28FBC3A6-7596-434F-9949-744F5AC03A11}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChatBot.UnitTests", "tests\ChatBot.UnitTests\ChatBot.UnitTests.csproj", "{F307F2E5-6A7B-48CC-9AC6-FC61A377871B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChatBot.IntegrationTests", "tests\ChatBot.IntegrationTests\ChatBot.IntegrationTests.csproj", "{622AF531-22FB-4DC4-B84F-6D1D61BB6F87}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E12F26FB-3A4D-43F9-93FE-325F75B77E20}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E12F26FB-3A4D-43F9-93FE-325F75B77E20}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E12F26FB-3A4D-43F9-93FE-325F75B77E20}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E12F26FB-3A4D-43F9-93FE-325F75B77E20}.Release|Any CPU.Build.0 = Release|Any CPU
+		{84CB59F2-9878-4BF2-B705-FE9448567847}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{84CB59F2-9878-4BF2-B705-FE9448567847}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{84CB59F2-9878-4BF2-B705-FE9448567847}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{84CB59F2-9878-4BF2-B705-FE9448567847}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7953C23E-C6A5-493B-B2F6-D976AC771891}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7953C23E-C6A5-493B-B2F6-D976AC771891}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7953C23E-C6A5-493B-B2F6-D976AC771891}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7953C23E-C6A5-493B-B2F6-D976AC771891}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CC6A14AF-6E9B-4DE0-A0BC-9DBC2E5F5817}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CC6A14AF-6E9B-4DE0-A0BC-9DBC2E5F5817}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CC6A14AF-6E9B-4DE0-A0BC-9DBC2E5F5817}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CC6A14AF-6E9B-4DE0-A0BC-9DBC2E5F5817}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F307F2E5-6A7B-48CC-9AC6-FC61A377871B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F307F2E5-6A7B-48CC-9AC6-FC61A377871B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F307F2E5-6A7B-48CC-9AC6-FC61A377871B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F307F2E5-6A7B-48CC-9AC6-FC61A377871B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{622AF531-22FB-4DC4-B84F-6D1D61BB6F87}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{622AF531-22FB-4DC4-B84F-6D1D61BB6F87}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{622AF531-22FB-4DC4-B84F-6D1D61BB6F87}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{622AF531-22FB-4DC4-B84F-6D1D61BB6F87}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{E12F26FB-3A4D-43F9-93FE-325F75B77E20} = {608171E2-3C26-4A2C-85B0-CA3362B56FFE}
+		{84CB59F2-9878-4BF2-B705-FE9448567847} = {608171E2-3C26-4A2C-85B0-CA3362B56FFE}
+		{7953C23E-C6A5-493B-B2F6-D976AC771891} = {608171E2-3C26-4A2C-85B0-CA3362B56FFE}
+		{CC6A14AF-6E9B-4DE0-A0BC-9DBC2E5F5817} = {608171E2-3C26-4A2C-85B0-CA3362B56FFE}
+		{F307F2E5-6A7B-48CC-9AC6-FC61A377871B} = {28FBC3A6-7596-434F-9949-744F5AC03A11}
+		{622AF531-22FB-4DC4-B84F-6D1D61BB6F87} = {28FBC3A6-7596-434F-9949-744F5AC03A11}
+	EndGlobalSection
+EndGlobal
